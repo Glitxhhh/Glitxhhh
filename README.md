@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://glitxh.tech"><img alt="GLITXH.TECH" src="./assets/badges/glitxh-tech.svg"></a>
-  <a href="https://discord.gg/kt7BwTjfzv"><img alt="Discord" src="./assets/badges/discord.svg"></a>
+  <a href="https://discord.gg/kSXPe7VFhF"><img alt="Discord" src="./assets/badges/discord.svg"></a>
   <a href="https://x.com/glitxhhh"><img alt="X" src="./assets/badges/x.svg"></a>
   <a href="https://www.youtube.com/@glitxhhh"><img alt="YouTube" src="./assets/badges/youtube.svg"></a>
   <a href="https://www.twitch.tv/glitxhwastaken"><img alt="Twitch" src="./assets/badges/twitch.svg"></a>
@@ -16,16 +16,11 @@
 </p>
 
 <p align="center">
-  <a href="https://discord.gg/FQ2ZYKgpgq"><img alt="Discord online" src="https://img.shields.io/discord/1435481508939960337?style=flat&logo=discord&logoColor=white&label=Discord&labelColor=2f3136&color=E0115F"></a>
   <img alt="Followers" src="https://img.shields.io/github/followers/Glitxhhh?style=flat&logo=github&labelColor=2f3136&color=E0115F">
   <img alt="Public repos" src="./assets/badges/stat-repos.svg">
   <img alt="Total stars" src="./assets/badges/stat-stars.svg">
   <img alt="Total forks" src="./assets/badges/stat-forks.svg">
   <img alt="Total downloads" src="./assets/badges/stat-downloads.svg">
-</p>
-
-<p align="center">
-  <a href="https://ko-fi.com/glitxh"><img alt="Support on Ko-fi" src="./assets/badges/kofi.svg"></a>
 </p>
 
 ![](https://komarev.com/ghpvc/?color=brightgreen&style=flat-square&username=Glitxhhh)
@@ -37,77 +32,85 @@
 
 ## About Me
 
-**Software & Game Developer • Reverse Engineering • Systems Tooling**
-
-I build practical software, take stubborn binaries apart, and ship tooling that is meant to be used, not just demoed.
+I'm a software and game developer focused on reverse engineering, static recompilation, systems programming and cross-platform tooling. I started with HTML at ten and moved on through JavaScript and Java to systems programming. My current work is native PC ports and game preservation, plus reusable recompilation infrastructure, alongside contributions to other people's open-source projects.
 
 **Based in British Columbia, Canada.** More of me lives at **[glitxh.tech](https://glitxh.tech)**.
 
-<p align="center">
-  <img src="./assets/soviet_flag_animated.gif" alt="Soviet Union flag" width="320" />
-</p>
-
 ---
 
-## Now Building
-
-<img src="./assets/now-building.svg" alt="Now Building" width="100%" />
-
-- **[XenobladeChroniclesRecompiled](https://github.com/Glitxhhh/XenobladeChroniclesRecompiled)** — a Windows port of the Xenoblade Chronicles games built on static recompilation, working from user-supplied game files. Early and in progress.
-- **[HubcapUI](https://github.com/oogiefied/HubcapUI)** — Hubcap controls directly inside Steam. Contributing to oogie's project.
-- **[HubcapUI-Plugins](https://github.com/YaBoi69er/HubcapUI-Plugins)** — independent RenoDX and OptiScaler plugins for HubcapUI. Contributing via pull requests.
-
----
-
-## How I Work Now
-
-My workflow has shifted from doing everything by hand to **tool-driven reverse engineering and development**:
-
-- **MCP-driven RE** — Ghidra, x64dbg and IDA Pro all wired into one scriptable workflow through MCP servers ([ghidra-mcp](https://github.com/Glitxhhh/ghidra-mcp), [x64dbgMCP](https://github.com/Glitxhhh/x64dbgMCP), [IDAssistMCP](https://github.com/Glitxhhh/IDAssistMCP)), so analysis, renaming and batch operations happen in seconds instead of hours.
-- **Two machines, two OSes** — a CachyOS box and a Windows 11 PC (which technically dual-boots CachyOS too, though I rarely use it), tied together with Deskflow KVM, VAIO audio and ClipCascade for clipboard sync, so both feel like one desk.
-- **Cross-platform tools** — native Qt6/C++ and Avalonia apps that run on Windows and Linux, Wayland included, instead of being Windows-only.
-- **Ship, then iterate** — small public repos from day one so progress is visible, even when there's no demo yet.
-
----
-
-## Featured Projects
-
-| Project | What it is |
-| --- | --- |
-| [**MacroPedal**](https://github.com/Glitxhhh/MacroPedal) | Turns PXN V9 Gen 2 pedals and shifter into remappable keyboard hotkeys on Windows — stream mute, bleep keys and more. C# / .NET. |
-| [**SRCWUnlocker**](https://github.com/Glitxhhh/SRCWUnlocker) | Lightweight DLL-based mod for Sonic Racing CrossWorlds that unlocks in-game content. |
-| [**DepotDumperGUI**](https://github.com/Glitxhhh/DepotDumperGUI) | Desktop GUI fork of DepotDumper, built on SteamKit2, for working with Steam depot keys at scale. |
-| [**CachyAutoClicker**](https://github.com/Glitxhhh/CachyAutoClicker) | Native C++/Qt6 auto-clicker for Wayland using `uinput`. |
-| [**HytaleAvatarEditor**](https://github.com/Glitxhhh/HytaleAvatarEditor) | Edit Hytale avatar params while offline. |
-| [**p3rpc.hermitrewrittencheatsheetpatch**](https://github.com/Glitxhhh/p3rpc.hermitrewrittencheatsheetpatch) | Persona 3 Reload patch for the community cheat sheet — [GameBanana](https://gamebanana.com/mods/616284). |
-| [**persona5proto**](https://persona5proto.github.io/) | Persona 5 prototype archive and website. |
-
----
-
-## Philosophy
-
-> Reverse engineering is not about breaking things.  
-> It is about building accurate mental models, writing tooling that respects reality,  
-> and shipping improvements that hold up under pressure — not just in ideal demos.
-
----
-
-## Pinned Projects
+## Main Project
 
 <table>
   <tr>
-    <td width="50%"><a href="https://github.com/oogiefied/HubcapUI"><img width="100%" alt="HubcapUI" src="./assets/cards/HubcapUI.svg"></a></td>
-    <td width="50%"><a href="https://github.com/Glitxhhh/YipYip-Recomp"><img width="100%" alt="YipYip-Recomp" src="./assets/cards/YipYip-Recomp.svg"></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="https://github.com/Glitxhhh/FortniteAFKXPMonitor"><img width="100%" alt="FortniteAFKXPMonitor" src="./assets/cards/FortniteAFKXPMonitor.svg"></a></td>
     <td width="50%"><a href="https://github.com/Glitxhhh/XenobladeChroniclesRecompiled"><img width="100%" alt="XenobladeChroniclesRecompiled" src="./assets/cards/XenobladeChroniclesRecompiled.svg"></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="https://github.com/Glitxhhh/CachyAutoClicker"><img width="100%" alt="CachyAutoClicker" src="./assets/cards/CachyAutoClicker.svg"></a></td>
-    <td width="50%"><a href="https://github.com/Glitxhhh/SRCWUnlocker"><img width="100%" alt="SRCWUnlocker" src="./assets/cards/SRCWUnlocker.svg"></a></td>
+    <td>
+
+**[Xenoblade Chronicles Recompiled](https://github.com/Glitxhhh/XenobladeChroniclesRecompiled)** brings Xenoblade Chronicles: Definitive Edition to the PC through static recompilation and a native runtime, with a Vulkan renderer, instead of emulation. The goal is a fully native experience on Windows and Linux with no HLE by 1.0.
+
+It is in active development and there is no public build yet. The public repository documents progress and plans while the implementation stays private until the first game is ready for public testing. You supply your own legally obtained game files; the project distributes no game assets.
+
+[Website](https://xc.glitxh.tech/) · [Community](https://discord.gg/kSXPe7VFhF)
+
+</td>
   </tr>
 </table>
+
+### The bigger picture
+
+Each port teaches the tooling something new. The plan is to keep pulling the reusable parts (instruction lifting, runtime abstractions, platform layers, testing and docs) out of the individual games into a multi-console recompilation framework, to release it as open source once it is ready, and to let each new project feed improvements back into it. The aim is that other developers can recompile games themselves.
+
+| Status | Projects |
+| --- | --- |
+| In active development | Xenoblade Chronicles: Definitive Edition |
+| Early stage / research | [Xenosaga](https://github.com/Glitxhhh/XenosagaRecompiled), [Xenogears](https://github.com/Glitxhhh/XenogearsRecompiled), [YipYip](https://github.com/Glitxhhh/YipYip-Recomp) |
+| Planned | Xenoblade Chronicles 2, 3 and X: Definitive Edition (Switch 2 editions where they apply), the Bayonetta series, more PlayStation 2 and Nintendo 3DS titles |
+
+Planned work has no dates. Higher resolutions and frame rates, upscaling and modding support are goals, not shipped features.
+
+---
+
+## Selected Projects
+
+| Project | What it does | Numbers (GitHub) |
+| --- | --- | --- |
+| [**XenobladeChroniclesRecompiled**](https://github.com/Glitxhhh/XenobladeChroniclesRecompiled) | Native PC port of Xenoblade Chronicles via static recompilation (docs and progress are public, code is private for now). | 51 stars |
+| [**HytaleAvatarEditor**](https://github.com/Glitxhhh/HytaleAvatarEditor) | Edit Hytale avatar parameters offline. | 4 stars, 469 release downloads |
+| [**SRCWUnlocker**](https://github.com/Glitxhhh/SRCWUnlocker) | DLL-based mod that unlocks content in Sonic Racing: CrossWorlds. A full rewrite of [GathoChocolat/SRCWUnlocker](https://github.com/GathoChocolat/SRCWUnlocker), which I originally forked; the code is now almost entirely new and was also contributed to [HAWGT/SRCW](https://github.com/HAWGT/SRCW). | 6 stars, 388 release downloads |
+| [**CachyAutoClicker**](https://github.com/Glitxhhh/CachyAutoClicker) | Native C++/Qt6 auto-clicker for Wayland using `uinput`. | 2 stars, 110 release downloads |
+| [**MacroPedal**](https://github.com/Glitxhhh/MacroPedal) | Turns PXN V9 Gen 2 pedals and the PXN shifter into remappable keyboard hotkeys on Windows (C# / .NET). | New in December 2026 |
+| [**FortniteAFKXPMonitor**](https://github.com/Glitxhhh/FortniteAFKXPMonitor) | Monitors AFK XP progress for Fortnite. | 2 stars, 51 release downloads |
+| [**persona5proto**](https://persona5proto.github.io/) | Persona 5 prototype archive and website. | n/a |
+
+Download numbers are GitHub release downloads only, counted at the time of writing.
+
+---
+
+## Upstream Contributions
+
+Merged pull requests in projects I don't own:
+
+| Project | Contribution |
+| --- | --- |
+| [eurotools/hashcodes](https://github.com/eurotools/hashcodes) | [Disney Universe DLC level pack hashcodes](https://github.com/eurotools/hashcodes/pull/4) |
+| [oogiefied/HubcapUI](https://github.com/oogiefied/HubcapUI) | Plugin improvements, a menu-location option, reliability fixes and a CloudRedirect source update, credited in the [v1.3.0 release notes](https://github.com/oogiefied/HubcapUI/releases/tag/v1.3.0). The commits landed under the maintainer's account. |
+| [YaBoi69er/HubcapUI-Plugins](https://github.com/YaBoi69er/HubcapUI-Plugins) | [DLSSTweaks, dlssg-to-fsr3 and DLSS Enabler plugins](https://github.com/YaBoi69er/HubcapUI-Plugins/pull/2) |
+| [whereareiam/forgejo-github-theme](https://github.com/whereareiam/forgejo-github-theme) | [Fix for Forgejo 16.0.3 compatibility](https://github.com/whereareiam/forgejo-github-theme/pull/3) |
+| [HAWGT/SRCW](https://github.com/HAWGT/SRCW) | [Full unlock implementation and optimizations (v2.0-1.3.1)](https://github.com/HAWGT/SRCW/pull/4) |
+
+Open work in progress: [eurochef filelist v13 / EngineXT v244 support](https://github.com/eurotools/eurochef/pull/41), [HubcapUI-Plugins DLSS suite](https://github.com/YaBoi69er/HubcapUI-Plugins/pull/3), [sunbird Equicord plugin port](https://github.com/sunbird-tools/sunbird/pull/65).
+
+---
+
+## How I Work
+
+- **Tool-driven reverse engineering.** Ghidra, x64dbg and IDA Pro, scripted through MCP servers ([ghidra-mcp](https://github.com/Glitxhhh/ghidra-mcp), [x64dbgMCP](https://github.com/Glitxhhh/x64dbgMCP) and [IDAssistMCP](https://github.com/Glitxhhh/IDAssistMCP) are forks of community projects; my own changes are not published yet), so analysis, renaming and batch operations take minutes instead of days.
+- **Native and cross-platform.** Qt6/C++ and .NET tools that run on Windows and Linux, Wayland included, instead of Windows-only utilities.
+- **Ship, then iterate.** Small public repos from the start so progress is visible, even before there is a demo.
+- **Two machines, one desk.** A CachyOS box and a Windows 11 PC, tied together with Deskflow, VAIO audio and ClipCascade.
+
+> Reverse engineering is not about breaking things.
+> It is about building accurate mental models, writing tooling that respects reality,
+> and shipping improvements that hold up under pressure, not just in ideal demos.
 
 ---
 
@@ -119,28 +122,29 @@ My workflow has shifted from doing everything by hand to **tool-driven reverse e
   <img alt="C" src="./assets/badges/c.svg">
   <img alt="Assembly" src="./assets/badges/assembly.svg">
   <img alt="Python" src="./assets/badges/python.svg">
-  <img alt="Ruby" src="./assets/badges/ruby.svg">
   <img alt="JavaScript" src="./assets/badges/javascript.svg">
+  <img alt="Qt" src="./assets/badges/qt.svg">
+  <img alt="Avalonia" src="./assets/badges/avalonia.svg">
+  <img alt="Ghidra" src="./assets/badges/ghidra.svg">
+  <img alt="IDA Pro" src="./assets/badges/ida-pro.svg">
+  <img alt="x64dbg" src="./assets/badges/x64dbg.svg">
+  <img alt="Frida" src="./assets/badges/frida.svg">
+  <img alt="CachyOS" src="./assets/badges/cachyos.svg">
+  <img alt="Windows" src="./assets/badges/windows.svg">
+</p>
+
+<details>
+<summary>More languages and tools I've used</summary>
+
+<p align="center">
+  <img alt="Ruby" src="./assets/badges/ruby.svg">
   <img alt="Java" src="./assets/badges/java.svg">
   <img alt="HTML5" src="./assets/badges/html5.svg">
   <img alt="PHP" src="./assets/badges/php.svg">
   <img alt="Rust" src="./assets/badges/rust.svg">
   <img alt="WPF" src="./assets/badges/wpf.svg">
-  <img alt="Avalonia" src="./assets/badges/avalonia.svg">
-  <img alt="Qt" src="./assets/badges/qt.svg">
   <img alt="Lua" src="./assets/badges/lua.svg">
   <img alt="GDScript" src="./assets/badges/gdscript.svg">
-  <img alt="Ghidra" src="./assets/badges/ghidra.svg">
-  <img alt="IDA Pro" src="./assets/badges/ida-pro.svg">
-  <img alt="CachyOS" src="./assets/badges/cachyos.svg">
-  <img alt="Windows" src="./assets/badges/windows.svg">
-</p>
-
-**Tools**
-
-<p align="center">
-  <img alt="x64dbg" src="./assets/badges/x64dbg.svg">
-  <img alt="Frida" src="./assets/badges/frida.svg">
   <img alt="Binary Ninja" src="./assets/badges/binary-ninja.svg">
   <img alt="Cheat Engine" src="./assets/badges/cheat-engine.svg">
   <img alt="SteamKit2" src="./assets/badges/steamkit2.svg">
@@ -149,31 +153,6 @@ My workflow has shifted from doing everything by hand to **tool-driven reverse e
   <img alt="Docker" src="./assets/badges/docker.svg">
   <img alt="Arch Linux" src="./assets/badges/arch.svg">
 </p>
-
----
-
-## Support My Work
-
-If something I made saved you time, you can support its development:
-
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-donate-ff5e5b.svg?logo=ko-fi&style=for-the-badge)](https://ko-fi.com/glitxh)
-[![Patreon](https://img.shields.io/badge/Patreon-donate-f96854.svg?logo=patreon&style=for-the-badge)](https://patreon.bifrosthub.ru/)
-[![BTC](https://img.shields.io/badge/BTC-donate-f7931a.svg?logo=bitcoin&style=for-the-badge)](https://www.blockchain.com/explorer/addresses/btc/bc1qnwtms7pp8hdfqnuunvs3juwskgu7tartd532pz)
-[![ETH](https://img.shields.io/badge/ETH-donate-3c3c3d.svg?logo=ethereum&style=for-the-badge)](https://etherscan.io/address/0x48240481C69904C35EC41B4f4eBE41Af05D81975)
-[![SOL](https://img.shields.io/badge/SOL-donate-9945ff.svg?logo=solana&style=for-the-badge)](https://explorer.solana.com/address/8gLiGa61utSAyqRGy4QtoVzP6BNkL3GjQZZBpuRtY8hK)
-[![USDT TRC20](https://img.shields.io/badge/USDT--TRC20-donate-26a17b.svg?logo=tether&style=for-the-badge)](https://tronscan.org/#/address/TDgQTrr4i3ivJQtQpYB5M3nEw92VkAmC6D)
-
-<details>
-<summary>Crypto addresses (click to expand)</summary>
-
-| Chain | Address |
-| --- | --- |
-| Bitcoin | `bc1qnwtms7pp8hdfqnuunvs3juwskgu7tartd532pz` |
-| Ethereum | `0x48240481C69904C35EC41B4f4eBE41Af05D81975` |
-| Solana | `8gLiGa61utSAyqRGy4QtoVzP6BNkL3GjQZZBpuRtY8hK` |
-| Tron (USDT-TRC20) | `TDgQTrr4i3ivJQtQpYB5M3nEw92VkAmC6D` |
-
-The Ethereum address is the same wallet on Linea, Base, BNB Chain, Polygon, Optimism, Arbitrum and Arc — double-check your wallet is on the network you mean to send on before confirming. The Tron address works for native TRX too, not just USDT-TRC20. USDC has no address of its own: send it as a token on any of the networks above.
 
 </details>
 
@@ -192,6 +171,29 @@ The Ethereum address is the same wallet on Linea, Base, BNB Chain, Polygon, Opti
 <p align="center">
   <img alt="Top languages" src="./assets/activity/languages.svg">
 </p>
+
+---
+
+## Support My Work
+
+If something I made saved you time, you can support its development. Everything I release stays free to use either way.
+
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-donate-ff5e5b.svg?logo=ko-fi&style=for-the-badge)](https://ko-fi.com/glitxh)
+[![Patreon](https://img.shields.io/badge/Patreon-donate-f96854.svg?logo=patreon&style=for-the-badge)](https://patreon.glitxh.tech/)
+
+<details>
+<summary>Crypto addresses (click to expand)</summary>
+
+| Chain | Address |
+| --- | --- |
+| Bitcoin | `bc1qnwtms7pp8hdfqnuunvs3juwskgu7tartd532pz` |
+| Ethereum | `0x48240481C69904C35EC41B4f4eBE41Af05D81975` |
+| Solana | `8gLiGa61utSAyqRGy4QtoVzP6BNkL3GjQZZBpuRtY8hK` |
+| Tron (USDT-TRC20) | `TDgQTrr4i3ivJQtQpYB5M3nEw92VkAmC6D` |
+
+The Ethereum address is the same wallet on Linea, Base, BNB Chain, Polygon, Optimism, Arbitrum and Arc. Double-check your wallet is on the network you mean to send on before confirming. The Tron address works for native TRX too, not just USDT-TRC20. USDC has no address of its own: send it as a token on any of the networks above.
+
+</details>
 
 ---
 
