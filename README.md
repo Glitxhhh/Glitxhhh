@@ -17,10 +17,11 @@
 
 <p align="center">
   <img alt="Followers" src="https://img.shields.io/github/followers/Glitxhhh?style=flat&logo=github&labelColor=2f3136&color=E0115F">
-  <img alt="Public repos" src="./assets/badges/stat-repos.svg">
-  <img alt="Total stars" src="./assets/badges/stat-stars.svg">
-  <img alt="Total forks" src="./assets/badges/stat-forks.svg">
-  <img alt="Total downloads" src="./assets/badges/stat-downloads.svg">
+  <img alt="Original repositories (forks not counted)" src="./assets/badges/stat-repos.svg">
+  <img alt="Stars on my original repositories" src="./assets/badges/stat-stars.svg">
+  <img alt="Forks of my original repositories" src="./assets/badges/stat-forks.svg">
+  <img alt="GitHub release downloads across my original repositories" src="./assets/badges/stat-downloads.svg">
+  <img alt="Pull requests merged into other people's repositories, last 12 months" src="./assets/badges/stat-prs.svg">
 </p>
 
 ![](https://komarev.com/ghpvc/?color=brightgreen&style=flat-square&username=Glitxhhh)

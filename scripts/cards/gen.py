@@ -6,7 +6,8 @@ Needs the GitHub CLI (`gh`) logged in. Run from anywhere: python scripts/cards/g
 import datetime, html, json, os, subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ASSETS = os.path.join(HERE, '..', '..', 'assets')
+ASSETS = os.environ.get('STATS_ASSETS_DIR') or os.path.join(HERE, '..', '..', 'assets')  # override for dry runs
+GH = os.environ.get('GH_BIN', 'gh')
 CARDS = os.path.join(ASSETS, 'cards')
 ACTIVITY = os.path.join(ASSETS, 'activity')
 BADGES = os.path.join(ASSETS, 'badges')
@@ -14,10 +15,8 @@ OWNER = 'Glitxhhh'
 
 # (owner/repo, description override or None to use the repo's own)
 PINNED = [
-    ('oogiefied/HubcapUI', None),
-    ('Glitxhhh/YipYip-Recomp', 'Avatar: The Last Airbender (PS2) recompiled to C++.'),
     ('Glitxhhh/FortniteAFKXPMonitor', 'Cross-platform AFK XP tool for Fortnite (.NET + Avalonia).'),
-    ('Glitxhhh/XenobladeChroniclesRecompiled', 'Windows port of the Xenoblade games via static recompilation.'),
+    ('Glitxhhh/XenobladeChroniclesRecompiled', 'Native PC port of Xenoblade Chronicles via static recompilation.'),
     ('Glitxhhh/CachyAutoClicker', 'Native C++/Qt6 auto-clicker for Wayland using uinput.'),
     ('Glitxhhh/SRCWUnlocker', 'DLL-based unlocker for Sonic Racing CrossWorlds.'),
 ]
@@ -30,9 +29,14 @@ STAR_ICON = ('M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .41
 FORK_ICON = ('M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z')
 
 
+def gh_try(*args):
+    """(succeeded, stdout). Callers that publish numbers must not treat a failure as zero."""
+    out = subprocess.run([GH, *args], capture_output=True, text=True, encoding='utf-8')
+    return out.returncode == 0, out.stdout
+
+
 def gh(*args):
-    out = subprocess.run(['gh', *args], capture_output=True, text=True, encoding='utf-8')
-    return out.stdout if out.returncode == 0 else ''
+    return gh_try(*args)[1]
 
 
 def esc(s):
@@ -66,12 +70,21 @@ def card(slug, info, desc):
             + ''.join(items) + '</svg>')
 
 
-def stat(label, value):
+STAT_LABELS = {
+    'repos': ('Original repos', 'Public repositories I created (forks are not counted)'),
+    'stars': ('Stars', 'Stars on my original repositories'),
+    'forks': ('Forks', 'Times my original repositories were forked'),
+    'downloads': ('Downloads', 'GitHub release downloads across my original repositories'),
+    'prs': ('Upstream PRs', 'Pull requests I authored that were merged into repositories I do not own, last 12 months'),
+}
+
+
+def stat(label, value, tip=None):
     label, value = label.upper(), f'{value:,}'
     lw, vw = 22 + len(label) * 9.2, 24 + len(value) * 9.6
     w = round(lw + vw)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="28" viewBox="0 0 {w} 28" role="img" aria-label="{esc(label)} {esc(value)}">'
-            f'<title>{esc(label)} {esc(value)}</title>'
+            f'<title>{esc(tip + ": " if tip else "")}{esc(label)} {esc(value)}</title>'
             f'<clipPath id="c"><rect width="{w}" height="28" rx="8"/></clipPath><g clip-path="url(#c)">'
             f'<rect width="{w}" height="28" fill="{PINK}"/><rect width="{lw:.0f}" height="28" fill="#6a6f79"/></g>'
             f'<g font-family="Verdana,\'DejaVu Sans\',sans-serif" font-size="12" font-weight="700" letter-spacing="0.8" fill="#FFFFFF">'
@@ -203,6 +216,37 @@ def activity(total_stars):
     print('activity cards written')
 
 
+def collect_totals():
+    """Numbers about my own work only. None when a required query fails (so nothing wrong is published)."""
+    ok, raw = gh_try('repo', 'list', OWNER, '--limit', '200', '--visibility', 'public',
+                     '--json', 'name,stargazerCount,forkCount,isFork')
+    try:
+        repos = json.loads(raw) if ok else None
+    except ValueError:
+        repos = None
+    if not repos:
+        return None
+    if len(repos) >= 200:
+        print('warning: 200 repositories returned, the list may be truncated')
+    mine = [r for r in repos if not r['isFork']]
+    downloads = 0
+    for r in mine:
+        ok, rel = gh_try('api', f"repos/{OWNER}/{r['name']}/releases", '--paginate', '--jq', '[.[].assets[].download_count]|add // 0')
+        if not ok:
+            return None
+        downloads += sum(int(n) for n in rel.split() if n.isdigit())
+    totals = {'repos': len(mine), 'stars': sum(r['stargazerCount'] for r in mine),
+              'forks': sum(r['forkCount'] for r in mine), 'downloads': downloads}
+    since = (datetime.date.today() - datetime.timedelta(days=365)).isoformat()
+    query = f'is:pr is:merged author:{OWNER} -user:{OWNER} -org:BifrostHub merged:>={since}'
+    ok, count = gh_try('api', '-X', 'GET', 'search/issues', '-f', f'q={query}', '-f', 'per_page=1', '--jq', '.total_count')
+    if ok and count.strip().isdigit():
+        totals['prs'] = int(count.strip())
+    else:
+        print('warning: could not count merged upstream PRs, keeping the previous badge')
+    return totals
+
+
 def main():
     os.makedirs(CARDS, exist_ok=True)
     for slug, desc in PINNED:
@@ -214,17 +258,15 @@ def main():
             f.write(card(slug, info, desc))
         print('card', info['name'])
 
-    repos = json.loads(gh('repo', 'list', OWNER, '--limit', '200', '--visibility', 'public',
-                          '--json', 'name,stargazerCount,forkCount') or '[]')
-    downloads = 0
-    for r in repos:
-        rel = gh('api', f"repos/{OWNER}/{r['name']}/releases", '--paginate', '--jq', '[.[].assets[].download_count]|add // 0')
-        downloads += sum(int(n) for n in rel.split() if n.isdigit())
-    totals = {'repos': len(repos), 'stars': sum(r['stargazerCount'] for r in repos),
-              'forks': sum(r['forkCount'] for r in repos), 'downloads': downloads}
+    totals = collect_totals()
+    if not totals:
+        print('totals: a GitHub query failed, keeping the existing badges and activity cards')
+        return
+    os.makedirs(BADGES, exist_ok=True)
     for key, value in totals.items():
+        label, tip = STAT_LABELS[key]
         with open(os.path.join(BADGES, f'stat-{key}.svg'), 'w', encoding='utf-8') as f:
-            f.write(stat(key, value))
+            f.write(stat(label, value, tip))
     print('totals', totals)
     activity(totals['stars'])
 
